@@ -1,6 +1,10 @@
 {{ define "main" }}
-{{ with .Content }}<section class="intro">{{ . }}</section>{{ end }}
-<div class="masonry">
-  {{ range (where site.Pages "Kind" "section").ByWeight }}{{ partial "card.html" . }}{{ end }}
-</div>
+{{ $posts := where site.RegularPages "Type" "ne" "page" }}
+{{ if $posts }}
+  {{ $pager := .Paginate $posts.ByDate.Reverse 9 }}
+  <div class="masonry">{{ range $pager.Pages }}{{ partial "card.html" . }}{{ end }}</div>
+  {{ partial "pager.html" $pager }}
+{{ else }}
+  <div class="masonry">{{ range (where site.Pages "Kind" "section").ByWeight }}{{ partial "card.html" . }}{{ end }}</div>
+{{ end }}
 {{ end }}

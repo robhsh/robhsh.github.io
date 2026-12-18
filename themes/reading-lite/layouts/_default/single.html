@@ -1,8 +1,9 @@
 {{ define "main" }}
 <article class="post">
   <h1 class="post-title">{{ .Title }}</h1>
+  <p class="post-meta"><a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a>, {{ .Date.Format "2006 年 1 月 2 日" }}</p>
   {{ with .Params.cover }}<img class="post-cover" src="{{ . | relURL }}" alt="{{ $.Title }}">{{ end }}
   <div class="post-body">{{ .Content }}</div>
-  {{ with .Parent }}<p class="back"><a href="{{ .RelPermalink }}">← 回到{{ .Title }}</a></p>{{ end }}
+  <p class="back"><a href="{{ .CurrentSection.RelPermalink }}">← 回到{{ .CurrentSection.Title }}</a></p>
 </article>
 {{ end }}

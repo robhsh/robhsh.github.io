@@ -15,6 +15,23 @@ hasCJKLanguage = true
   headerImage = "images/covers/header.svg"
   copyrightNote = "影像版權所有，未經同意請勿轉載"
 
+  # 頁尾社群連結：把網址換成你的，不需要的整段刪掉
+  [[params.social]]
+    name = "Facebook"
+    icon = "facebook"
+    url = "#"
+  [[params.social]]
+    name = "Instagram"
+    icon = "instagram"
+    url = "#"
+  [[params.social]]
+    name = "GitHub"
+    icon = "github"
+    url = "https://github.com/robhsh"
+
+[pagination]
+  pagerSize = 9
+
 [markup.goldmark.renderer]
   unsafe = true
 

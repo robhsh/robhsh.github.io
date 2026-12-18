@@ -1,4 +1,9 @@
 <footer class="site-footer">
-  <p><strong>{{ site.Params.author }}</strong>{{ with site.Params.affiliation }} · {{ . }}{{ end }}</p>
-  <p>© {{ now.Year }} {{ site.Params.author }}{{ with site.Params.copyrightNote }} · {{ . }}{{ end }}</p>
+  {{ with site.Params.social }}
+  <nav class="social">
+    {{ range . }}<a href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}">{{ partial "icon.html" .icon }}</a>{{ end }}
+  </nav>
+  {{ end }}
+  <p>© {{ now.Year }} <strong>{{ site.Params.author }}</strong>{{ with site.Params.affiliation }} · {{ . }}{{ end }}</p>
+  {{ with site.Params.copyrightNote }}<p>{{ . }}</p>{{ end }}
 </footer>

@@ -1,0 +1,8 @@
+{{ if gt .TotalPages 1 }}
+<nav class="pager">
+  {{ range .Pagers }}
+    {{ if eq .PageNumber $.PageNumber }}<span class="current">{{ .PageNumber }}</span>{{ else }}<a href="{{ .URL }}">{{ .PageNumber }}</a>{{ end }}
+  {{ end }}
+  {{ with .Next }}<a href="{{ .URL }}">»</a>{{ end }}
+</nav>
+{{ end }}

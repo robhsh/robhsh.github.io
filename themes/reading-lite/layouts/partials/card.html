@@ -1,9 +1,11 @@
 <article class="card">
   {{ with .Params.cover }}<a href="{{ $.RelPermalink }}" class="card__thumb"><img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy"></a>{{ end }}
   <div class="card__body">
-    {{ with .Params.kicker }}<p class="card__kicker">{{ . }}</p>{{ end }}
     <h2 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    <p class="card__summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 90 }}{{ end }}</p>
-    <a class="button" href="{{ .RelPermalink }}">繼續閱讀</a>
+    <p class="card__meta">
+      {{ if .IsPage }}<a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a><span class="sep">,</span> {{ .Date.Format "2006 年 1 月 2 日" }}
+      {{ else }}{{ .Params.kicker }}{{ end }}
+    </p>
+    <p class="card__summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 70 }}{{ end }}</p>
   </div>
 </article>
