@@ -1,0 +1,4 @@
+<footer class="site-footer">
+  <p><strong>{{ site.Params.author }}</strong>{{ with site.Params.affiliation }} · {{ . }}{{ end }}</p>
+  <p>© {{ now.Year }} {{ site.Params.author }}{{ with site.Params.copyrightNote }} · {{ . }}{{ end }}</p>
+</footer>

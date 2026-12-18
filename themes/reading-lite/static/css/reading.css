@@ -1,0 +1,69 @@
+/* reading-lite：外觀參考 Blogger 模板 Reading 改寫，不用 jQuery 或 Font Awesome */
+:root{
+  --bg:#ececec; --card:#ffffff; --text:#666666; --heading:#2c3e50; --accent:#27ae60;
+  --muted:#999999; --line:#eeeeee; --header-bg:#111111; --footer-bg:#111111;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",Arial,sans-serif;font-size:16px;font-weight:300;line-height:1.77;letter-spacing:.01em}
+a{color:var(--heading);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{font-family:Merriweather,"Noto Sans TC",Georgia,serif;color:var(--heading);line-height:1.4}
+
+/* 頁首：深色背景加半透明遮罩，標題外框大寫 */
+.site-header{position:relative;background:var(--header-bg) center/cover no-repeat;text-align:center;color:#fff}
+.site-header::before{content:"";position:absolute;inset:0;background:rgba(32,32,32,.7)}
+.site-header__inner{position:relative;padding:80px 16px 60px}
+.site-title{margin:0;font-size:30px}
+.site-title a{color:#fff}
+.site-title span{display:inline-block;border:2px solid #fff;padding:5px 15px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.site-desc{margin:15px 0 0;opacity:.85}
+.top-menu{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding:16px;border-top:1px solid rgba(255,255,255,.3)}
+.top-menu a{color:#fff;font-size:15px;font-weight:400;padding-bottom:2px;border-bottom:2px solid transparent}
+.top-menu a:hover,.top-menu a.active{color:#fff;border-bottom-color:var(--accent)}
+
+/* 內容區 */
+.outer{max-width:1170px;margin:27px auto 40px;padding:0 16px}
+.intro{background:var(--card);padding:24px 28px;margin-bottom:24px;text-align:center;font-size:17px}
+.intro p{margin:0}
+
+/* 卡片瀑布流（原模板用 jQuery masonry，這裡改用 CSS columns） */
+.masonry{column-count:3;column-gap:28px}
+@media (max-width:960px){.masonry{column-count:2}}
+@media (max-width:600px){.masonry{column-count:1}}
+.card{break-inside:avoid;background:var(--card);margin:0 0 28px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card__thumb img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card__body{padding:22px 24px 26px;text-align:center}
+.card__kicker{margin:0 0 4px;color:var(--accent);font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:400}
+.card__title{margin:0 0 10px;font-size:20px}
+.card__summary{margin:0 0 18px}
+.button{display:inline-block;background:var(--heading);color:#fff;padding:6px 16px;border-radius:3px;font-size:14px;font-weight:400;transition:background .3s}
+.button:hover{background:var(--accent);color:#fff}
+
+/* 文章頁 */
+.post{background:var(--card);padding:32px clamp(18px,4vw,48px) 40px;margin-bottom:28px}
+.post-title{margin:0 0 20px;font-size:clamp(24px,4vw,32px);text-align:center}
+.post-cover{margin:0 auto 24px}
+.post-body h2,.post-body h3{margin:28px 0 12px}
+.post-body > p:first-of-type::first-letter{float:left;color:var(--accent);font-size:64px;line-height:56px;padding:4px 8px 0 2px;font-family:Merriweather,serif}
+.post-body ul{padding-left:0;list-style:none}
+.post-body ul li{margin:6px 0;padding-left:18px;position:relative}
+.post-body ul li::before{content:"›";position:absolute;left:2px;color:var(--accent);font-weight:700}
+.post-body blockquote{font-style:italic;color:#888;border-left:5px solid var(--accent);margin:20px 0;padding:10px 18px;background:#f9f9f9}
+.post-body table{border-collapse:collapse;width:100%}
+.post-body th,.post-body td{border:1px solid var(--line);padding:10px;vertical-align:top}
+.back{margin:32px 0 0;text-align:center}
+
+/* 圖庫 */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:20px 0}
+.gallery figure{margin:0;background:#f9f9f9;border:1px solid var(--line)}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:8px 12px;font-size:14px}
+.gallery figcaption h4{margin:0;font-size:15px}
+.gallery figcaption p{margin:2px 0 0;color:var(--muted);font-size:13px}
+
+/* 頁尾 */
+.site-footer{background:var(--footer-bg);color:#cecece;text-align:center;padding:22px 16px;font-size:.9em;border-top:4px solid #aaa}
+.site-footer p{margin:4px 0}
+.site-footer strong{color:#fff}

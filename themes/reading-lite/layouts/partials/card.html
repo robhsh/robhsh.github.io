@@ -1,0 +1,9 @@
+<article class="card">
+  {{ with .Params.cover }}<a href="{{ $.RelPermalink }}" class="card__thumb"><img src="{{ . | relURL }}" alt="{{ $.Title }}" loading="lazy"></a>{{ end }}
+  <div class="card__body">
+    {{ with .Params.kicker }}<p class="card__kicker">{{ . }}</p>{{ end }}
+    <h2 class="card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="card__summary">{{ with .Params.summary }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 90 }}{{ end }}</p>
+    <a class="button" href="{{ .RelPermalink }}">繼續閱讀</a>
+  </div>
+</article>

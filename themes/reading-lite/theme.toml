@@ -1,0 +1,3 @@
+name = "reading-lite"
+description = "Hugo 版主題，外觀參考 Blogger 模板 Reading（Sora Templates）改寫"
+min_version = "0.120.0"

@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{ with .Content }}<section class="intro">{{ . }}</section>{{ end }}
+<div class="masonry">
+  {{ range (where site.Pages "Kind" "section").ByWeight }}{{ partial "card.html" . }}{{ end }}
+</div>
+{{ end }}

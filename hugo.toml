@@ -1,0 +1,41 @@
+baseURL = "https://robhsh.github.io/"
+languageCode = "zh-Hant"
+defaultContentLanguage = "zh-hant"
+title = "黃士炘 顯微與攝影"
+# 主題：themes/reading-lite（照 Blogger 模板 Reading 的外觀改寫）
+theme = "reading-lite"
+hasCJKLanguage = true
+
+[params]
+  author = "黃士炘"
+  description = "電子顯微鏡技術、科學顯微影像、科學藝術與攝影作品"
+  affiliation = "國防醫學院 預防醫學研究所"
+  tagline = "在顯微與光影之間"
+  # 頁首背景：換成你的照片，例如 "images/covers/header.jpg"
+  headerImage = "images/covers/header.svg"
+  copyrightNote = "影像版權所有，未經同意請勿轉載"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[menus]
+  [[menus.main]]
+    name = "電子顯微鏡技術"
+    pageRef = "/em"
+    weight = 10
+  [[menus.main]]
+    name = "科學顯微影像"
+    pageRef = "/micro"
+    weight = 20
+  [[menus.main]]
+    name = "科學藝術"
+    pageRef = "/art"
+    weight = 30
+  [[menus.main]]
+    name = "攝影之路"
+    pageRef = "/journey"
+    weight = 40
+  [[menus.main]]
+    name = "攝影作品"
+    pageRef = "/works"
+    weight = 50

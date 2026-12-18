@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="post">
+  <h1 class="post-title">{{ .Title }}</h1>
+  <div class="post-body">{{ .Content }}</div>
+</article>
+{{ with .RegularPages }}
+<div class="masonry">{{ range .ByWeight }}{{ partial "card.html" . }}{{ end }}</div>
+{{ end }}
+{{ end }}

@@ -1,0 +1,13 @@
+<header class="site-header"{{ with site.Params.headerImage }} style="background-image:url('{{ . | relURL }}')"{{ end }}>
+  <div class="site-header__inner">
+    <h1 class="site-title"><a href="{{ "/" | relURL }}"><span>{{ site.Params.author | default site.Title }}</span></a></h1>
+    {{ with site.Params.tagline }}<p class="site-desc">{{ . }}</p>{{ end }}
+  </div>
+  <nav class="top-menu">
+    <a href="{{ "/" | relURL }}"{{ if .IsHome }} class="active"{{ end }}>首頁</a>
+    {{ $cur := . }}
+    {{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if $cur.IsMenuCurrent "main" . }} class="active"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+</header>

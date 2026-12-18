@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode | default "zh-Hant" }}">
+<head>{{ partial "head.html" . }}</head>
+<body>
+{{ partial "header.html" . }}
+<main class="outer">{{ block "main" . }}{{ end }}</main>
+{{ partial "footer.html" . }}
+</body>
+</html>
