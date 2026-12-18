@@ -15,15 +15,23 @@ hasCJKLanguage = true
   headerImage = "images/covers/header.svg"
   copyrightNote = "影像版權所有，未經同意請勿轉載"
 
-  # 頁尾社群連結：把網址換成你的，不需要的整段刪掉
+  # 頁尾社群連結：要增減就改這裡
   [[params.social]]
     name = "Facebook"
     icon = "facebook"
-    url = "#"
+    url = "https://www.facebook.com/robhshphoto/"
   [[params.social]]
     name = "Instagram"
     icon = "instagram"
-    url = "#"
+    url = "https://www.instagram.com/robhsh/"
+  [[params.social]]
+    name = "Tumblr"
+    icon = "tumblr"
+    url = "https://www.tumblr.com/robhsh/"
+  [[params.social]]
+    name = "X"
+    icon = "x"
+    url = "https://x.com/robhsh"
   [[params.social]]
     name = "GitHub"
     icon = "github"

@@ -1,7 +1,7 @@
 <footer class="site-footer">
   {{ with site.Params.social }}
   <nav class="social">
-    {{ range . }}<a href="{{ .url }}" aria-label="{{ .name }}" title="{{ .name }}">{{ partial "icon.html" .icon }}</a>{{ end }}
+    {{ range . }}<a href="{{ .url }}" target="_blank" rel="noopener" aria-label="{{ .name }}" title="{{ .name }}">{{ partial "icon.html" .icon }}</a>{{ end }}
   </nav>
   {{ end }}
   <p>© {{ now.Year }} <strong>{{ site.Params.author }}</strong>{{ with site.Params.affiliation }} · {{ . }}{{ end }}</p>
